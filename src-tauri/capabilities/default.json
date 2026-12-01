@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions par défaut EPS CM2 Sénégal",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

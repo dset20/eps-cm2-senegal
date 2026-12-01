@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EPS CM2 Sénégal · Coach Terrain &amp; CFEE</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #eef2f0;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --ink: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: rgba(5, 150, 105, 0.10);
+      --primary-ink: #065f46;
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --accent-ink: #92400e;
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.10);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1110;
+      --bg-elevated: #131c1a;
+      --bg-subtle: #1a2623;
+      --bg-glass: rgba(19, 28, 26, 0.88);
+      --ink: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --border: rgba(241, 245, 249, 0.09);
+      --border-strong: rgba(241, 245, 249, 0.16);
+      --primary: #10b981;
+      --primary-hover: #34d399;
+      --primary-soft: rgba(16, 185, 129, 0.15);
+      --primary-ink: #6ee7b7;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-ink: #fcd34d;
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 820px) {
+      body { padding-bottom: 40px; }
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 0.76rem;
+      font-weight: 650;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.12s var(--ease), background 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.93); }
+
+    /* Desktop Segmented Nav */
+    .desktop-nav {
+      display: none;
+      max-width: 1060px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav { display: block; }
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .segmented button.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mobile Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 820px) {
+      .bottom-nav { display: none; }
+    }
+
+    .bottom-nav button {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+
+    .bottom-nav button:active { transform: scale(0.92); }
+    .bottom-nav button.active { color: var(--primary); }
+
+    /* Container & Panels */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelIn 0.26s var(--ease);
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 680;
+    }
+
+    .muted { color: var(--ink-muted); font-size: 0.88rem; }
+
+    /* Activity Selector Strip */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .act-chip {
+      text-align: left;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .act-chip:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .act-chip:active { transform: scale(0.97); }
+
+    .act-chip.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .act-chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .act-chip-title {
+      font-size: 0.88rem;
+      font-weight: 680;
+      line-height: 1.25;
+    }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-cfee { background: var(--accent-soft); color: var(--accent-ink); }
+    .badge-prog { background: var(--primary-soft); color: var(--primary-ink); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Form Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-soft {
+      background: var(--bg-subtle);
+      border-color: transparent;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Stepper & Ring Timer */
+    .step-progress-wrap {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .step-progress-wrap { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 650;
+      transition: all 0.18s var(--ease);
+    }
+
+    .step-tab.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+
+    .step-tab.done {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      border-color: transparent;
+    }
+
+    .timer-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0b2920 0%, #103b2e 100%);
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .timer-ring-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+      flex-shrink: 0;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-width: 6;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: #34d399;
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .timer-digits {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .timer-caption {
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      font-weight: 500;
+    }
+
+    /* Checklist */
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .check-card:active { transform: scale(0.99); }
+
+    .check-card.checked {
+      background: var(--primary-soft);
+      border-color: transparent;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.18s var(--ease);
+      background: var(--bg-elevated);
+    }
+
+    .check-card.checked .check-box {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      font-size: 0.91rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .callout-primary { background: var(--primary-soft); color: var(--primary-ink); }
+    .callout-accent { background: var(--accent-soft); color: var(--accent-ink); }
+    .callout-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    /* Field Chrono */
+    .chrono-face {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, #0b2920 0%, #0f172a 100%);
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .chrono-digits {
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .lap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lap-item:last-child { border-bottom: none; }
+
+    /* Table / Ledger */
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .ledger-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .ledger-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    /* Accordion */
+    details.pro-details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+
+    details.pro-details summary {
+      font-weight: 680;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    /* Sub-tabs inside Docs & Base */
+    .sub-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sub-pill {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s var(--ease);
+    }
+
+    .sub-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .sub-view { display: none; }
+    .sub-view.active { display: block; }
+
+    .doc-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      margin-bottom: 8px;
+    }
+
+    .drop-zone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: 70px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.25s var(--ease);
+    }
+
+    [data-theme="dark"] .toast {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: panelIn 0.22s var(--ease);
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; padding: 0; }
+      .topbar, .desktop-nav, .bottom-nav, .no-print, .toast-container, .sub-pills { display: none !important; }
+      .tab-panel { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22v-6l-2-2 3-5 4 2 3-2"/><path d="M6 12l2-3"/></svg>
+      </div>
+      <div>
+        <h1>EPS CM2 Sénégal</h1>
+        <div class="brand-sub">Coach Terrain · Base IndexedDB</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-pill"><span class="status-dot"></span> Base locale</span>
+      <button class="icon-btn" id="btn-theme" title="Changer le thème (Clair / Sombre)" aria-label="Changer le thème">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="desktop-nav no-print">
+  <div class="segmented" role="tablist">
+    <button class="active" data-tab="runner">Séance</button>
+    <button data-tab="programme">Programme &amp; CFEE</button>
+    <button data-tab="chrono">Chrono Pro</button>
+    <button data-tab="suivi">Suivi Classe</button>
+    <button data-tab="docs">Docs &amp; Base</button>
+  </div>
+</div>
+
+<main>
+  <!-- TAB 1: SEANCE PAS A PAS -->
+  <section id="runner" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Configurer la séance</h2>
+          <div class="muted">Sélectionnez l'activité du programme ou du CFEE</div>
+        </div>
+        <span class="badge badge-prog" id="sessions-done-badge">0 séance terminée</span>
+      </div>
+
+      <div class="activity-grid" id="activity-grid"></div>
+
+      <div class="controls-row">
+        <div>
+          <label class="field-label" for="sel-duration">Durée de la séance</label>
+          <select id="sel-duration">
+            <option value="30">30 min (Express)</option>
+            <option value="45" selected>45 min (Standard)</option>
+            <option value="60">60 min (Complète)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="sel-group">Contexte terrain</label>
+          <select id="sel-group">
+            <option value="standard">Classe normale · matériel de base</option>
+            <option value="grand">Grand groupe (+40 élèves) · ateliers</option>
+            <option value="adapte">Matériel local (craie, bouteilles, corde)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="activity-meta" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="step-progress-wrap" id="stepper-bar"></div>
+
+      <div class="timer-hero no-print">
+        <div class="timer-ring-group">
+          <svg class="ring-svg" viewBox="0 0 76 76">
+            <circle class="ring-bg" cx="38" cy="38" r="32"></circle>
+            <circle class="ring-fg" id="timer-ring" cx="38" cy="38" r="32" stroke-dasharray="201.06" stroke-dashoffset="0"></circle>
+          </svg>
+          <div>
+            <div class="timer-caption" id="timer-step-label">Étape 1</div>
+            <div class="timer-digits" id="step-timer-display">05:00</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-step-timer-toggle">Démarrer</button>
+          <button class="btn btn-soft" style="color:#fff; background:rgba(255,255,255,0.14);" id="btn-step-timer-reset">Reset</button>
+          <button class="btn btn-accent" id="btn-beep-test">Sifflet</button>
+        </div>
+      </div>
+
+      <div id="step-content"></div>
+
+      <div class="btn-row no-print" style="justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <button class="btn" id="btn-prev-step">← Précédente</button>
+        <button class="btn btn-primary" id="btn-next-step">Étape suivante →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: PROGRAMME & CFEE -->
+  <section id="programme" class="tab-panel">
+    <div class="callout callout-accent">
+      <div><strong>Repère officiel Sénégal :</strong> Le programme d'EPS du CM2 (Étape 3) couvre toute l'année, alors que l'épreuve pratique du CFEE (obligatoire, sur 10 pts, avant l'écrit) cible des épreuves précises. Confirmez toujours le barème de la session auprès de votre IEF / DEXCO.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>Programme CM2 vs Épreuves CFEE</h2>
+          <div class="muted">Référentiel terrain et matériel de substitution</div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="callout callout-accent" style="flex-direction:column; margin:0;">
+          <span class="badge badge-cfee">CFEE · Examen pratique (/10)</span>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li>Course de vitesse (sprint en couloir)</li>
+            <li>Saut en longueur, hauteur ou triple saut</li>
+            <li>Lancer d'adresse / précision</li>
+          </ul>
+        </div>
+        <div class="callout callout-primary" style="flex-direction:column; margin:0;">
+          <span class="badge badge-prog">Programme CM2 · Annuel</span>
+          <ul style="margin:6px 0 0; padding-left:18px;">
+            <li>Endurance &amp; Course de relais</li>
+            <li>Jeux collectifs (Basket / Handball)</li>
+            <li>Gymnastique au sol &amp; équilibre</li>
+            <li>Activités aquatiques (si bassin sécurisé)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fiches détaillées &amp; Matériel local</h3>
+      <div id="fiches-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHRONO PRO -->
+  <section id="chrono" class="tab-panel">
+    <div class="card">
+      <div class="chrono-face">
+        <div class="timer-caption" style="margin-bottom:4px;">CHRONOMÈTRE DE TERRAIN (PRÉCISION 0.01 s)</div>
+        <div class="chrono-digits" id="field-chrono-display">00:00.00</div>
+        <div class="btn-row" style="justify-content:center; margin-top:16px;">
+          <button class="btn btn-primary" id="btn-chrono-start">Démarrer</button>
+          <button class="btn btn-accent" id="btn-chrono-lap" disabled>Tour / Arrivée</button>
+          <button class="btn btn-soft" style="color:#fff; background:rgba(255,255,255,0.14);" id="btn-chrono-reset">Remise à 0</button>
+        </div>
+      </div>
+
+      <h3>Passages enregistrés</h3>
+      <p class="muted" style="margin-top:0;">Cliquez sur « Attribuer » pour enregistrer un chrono directement dans la base d'un élève.</p>
+      <div id="lap-container" style="border:1px solid var(--border); border-radius:var(--radius-sm); overflow:hidden;">
+        <div class="muted" style="padding:14px; text-align:center;">Aucun passage enregistré pour le moment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SUIVI CLASSE -->
+  <section id="suivi" class="tab-panel">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="muted">Observations (DB)</div>
+        <div class="kpi-val" id="kpi-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="muted">Taux de maîtrise</div>
+        <div class="kpi-val" style="color:var(--primary);" id="kpi-mastery">0 %</div>
+      </div>
+      <div class="kpi-card">
+        <div class="muted">Séances réalisées</div>
+        <div class="kpi-val" id="kpi-sessions">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nouvelle observation élève</h2>
+      <div class="controls-row">
+        <div>
+          <label class="field-label" for="st-name">Élève (Nom ou code)</label>
+          <input id="st-name" placeholder="Ex. Fatou Ndiaye">
+        </div>
+        <div>
+          <label class="field-label" for="st-activity">Activité</label>
+          <select id="st-activity"></select>
+        </div>
+        <div>
+          <label class="field-label" for="st-perf">Performance / Mesure</label>
+          <input id="st-perf" placeholder="Ex. 6.42 s, 2.85 m, 4/5">
+        </div>
+        <div>
+          <label class="field-label" for="st-level">Niveau</label>
+          <select id="st-level">
+            <option value="À renforcer">À renforcer</option>
+            <option value="En cours">En cours d'acquisition</option>
+            <option value="Maîtrisé">Maîtrisé</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label class="field-label" for="st-note">Observation rapide</label>
+        <input id="st-note" placeholder="Ex. Bon départ, reste bien dans son couloir">
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-primary" id="btn-add-record">Enregistrer dans la base</button>
+        <button class="btn" id="btn-export-csv">Exporter CSV</button>
+        <button class="btn btn-danger-soft no-print" id="btn-clear-records">Tout effacer</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Historique de la classe</h2>
+        <input id="search-records" placeholder="Rechercher élève ou activité..." style="max-width:240px;">
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Élève</th>
+              <th>Activité</th>
+              <th>Mesure</th>
+              <th>Niveau</th>
+              <th>Note</th>
+              <th class="no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DOCS & BASE DE DONNEES LOCALE (IndexedDB) -->
+  <section id="docs" class="tab-panel">
+    <div class="sub-pills no-print">
+      <button class="sub-pill active" data-sub="sub-fiche">Fiche à imprimer</button>
+      <button class="sub-pill" data-sub="sub-saved">Fiches sauvegardées (<span id="count-fiches">0</span>)</button>
+      <button class="sub-pill" data-sub="sub-imports">Documents importés (<span id="count-docs">0</span>)</button>
+      <button class="sub-pill" data-sub="sub-backup">Sauvegarde Base (JSON)</button>
+    </div>
+
+    <!-- SUB 1: Fiche à imprimer -->
+    <div id="sub-fiche" class="sub-view active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Fiche de préparation de séance</h2>
+            <div class="muted">Générez, sauvegardez dans la base ou imprimez</div>
+          </div>
+          <div class="btn-row no-print">
+            <button class="btn" id="btn-prefill-fiche">Pré-remplir</button>
+            <button class="btn btn-primary" id="btn-save-fiche">Sauvegarder en base</button>
+            <button class="btn" onclick="window.print()">Imprimer</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div>
+            <label class="field-label" for="f-date">Date &amp; Classe</label>
+            <input id="f-date" placeholder="Ex. CM2 A — Semaine 4">
+          </div>
+          <div>
+            <label class="field-label" for="f-theme">Activité / Thème</label>
+            <input id="f-theme" placeholder="Ex. Course de vitesse">
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="f-obj">Objectif opérationnel</label>
+          <input id="f-obj" placeholder="À la fin de la séance, l'élève sera capable de...">
+        </div>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="f-mat">Matériel &amp; aménagement</label>
+          <textarea id="f-mat" rows="2"></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="f-deroule">Déroulement des 6 étapes</label>
+          <textarea id="f-deroule" rows="5"></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="f-secu">Sécurité &amp; Critères de réussite</label>
+          <textarea id="f-secu" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 2: Fiches sauvegardées -->
+    <div id="sub-saved" class="sub-view">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Fiches générées &amp; sauvegardées</h2>
+            <div class="muted">Stockées dans votre base IndexedDB hors-ligne</div>
+          </div>
+        </div>
+        <div id="saved-fiches-list"></div>
+      </div>
+    </div>
+
+    <!-- SUB 3: Documents importés -->
+    <div id="sub-imports" class="sub-view">
+      <div class="card">
+        <h2>Importer un document dans l'application</h2>
+        <p class="muted" style="margin-top:2px;">Importez vos PDF officiels (programme, barème CFEE de l'IEF), photos de schémas ou listes d'élèves (CSV/TXT) pour y accéder hors-ligne.</p>
+
+        <div class="controls-row" style="margin-bottom:12px;">
+          <div>
+            <label class="field-label" for="doc-category">Catégorie du document</label>
+            <select id="doc-category">
+              <option value="Barème CFEE / IEF">Barème CFEE / Note IEF</option>
+              <option value="Programme officiel">Programme officiel EPS</option>
+              <option value="Liste d'élèves">Liste d'élèves (CSV / TXT)</option>
+              <option value="Schéma / Photo">Schéma / Photo terrain</option>
+              <option value="Autre document">Autre document</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="drop-zone" id="drop-zone">
+          <input type="file" id="file-import-input" multiple style="display:none;" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.json,.doc,.docx">
+          <div style="font-weight:700; margin-bottom:4px;">Cliquez pour choisir un ou plusieurs fichiers</div>
+          <div class="muted">PDF, Images (PNG/JPG), CSV, TXT — stockés localement sur votre téléphone</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Documents enregistrés hors-ligne</h3>
+        <div id="imported-docs-list"></div>
+      </div>
+    </div>
+
+    <!-- SUB 4: Sauvegarde & Restauration -->
+    <div id="sub-backup" class="sub-view">
+      <div class="card">
+        <h2>Sauvegarde &amp; Transfert de la base (JSON)</h2>
+        <p class="muted">Avant de changer de téléphone ou d'installer une nouvelle version APK, exportez toute votre base de données en un seul fichier JSON.</p>
+
+        <div class="kpi-grid" style="margin-top:12px;">
+          <div class="kpi-card">
+            <div class="muted">Observations</div>
+            <div class="kpi-val" id="db-stat-obs">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted">Fiches sauvées</div>
+            <div class="kpi-val" id="db-stat-fiches">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="muted">Docs importés</div>
+            <div class="kpi-val" id="db-stat-docs">0</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-primary" id="btn-backup-export">Exporter toute la base (.json)</button>
+          <label class="btn" style="cursor:pointer; margin:0;">
+            Restaurer une sauvegarde (.json)
+            <input type="file" id="btn-backup-import" accept=".json" style="display:none;">
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Bottom Tab Bar -->
+<nav class="bottom-nav no-print" aria-label="Navigation mobile">
+  <button class="active" data-tab="runner">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>Séance</span>
+  </button>
+  <button data-tab="programme">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>CFEE</span>
+  </button>
+  <button data-tab="chrono">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+    <span>Chrono</span>
+  </button>
+  <button data-tab="suivi">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Suivi</span>
+  </button>
+  <button data-tab="docs">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>Docs</span>
+  </button>
+</nav>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Modal to assign Chrono time to student -->
+<div class="modal-backdrop" id="assign-modal">
+  <div class="modal-sheet">
+    <h2 style="margin-bottom:4px;">Attribuer le chrono</h2>
+    <div class="muted" id="modal-time-label" style="margin-bottom:12px;">Temps : 00:00.00</div>
+    <label class="field-label" for="m-student">Nom ou code de l'élève</label>
+    <input id="m-student" placeholder="Ex. Moussa Diop">
+    <div style="margin-top:10px;">
+      <label class="field-label" for="m-level">Niveau observé</label>
+      <select id="m-level">
+        <option value="En cours">En cours d'acquisition</option>
+        <option value="Maîtrisé">Maîtrisé</option>
+        <option value="À renforcer">À renforcer</option>
+      </select>
+    </div>
+    <div class="btn-row" style="margin-top:16px; justify-content:flex-end;">
+      <button class="btn" id="btn-modal-cancel">Annuler</button>
+      <button class="btn btn-primary" id="btn-modal-save">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal to Preview Imported Document -->
+<div class="modal-backdrop" id="preview-modal">
+  <div class="modal-sheet" style="max-width:760px;">
+    <div class="card-header">
+      <h2 id="preview-title">Aperçu document</h2>
+      <button class="btn" id="btn-preview-close">Fermer</button>
+    </div>
+    <div id="preview-body" style="max-height:70vh; overflow:auto;"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const ACTIVITIES = [
+    {
+      id: "vitesse", name: "Course de vitesse", type: "CFEE", family: "Athlétisme",
+      goal: "Réagir vite au signal et accélérer sur 30 à 40 m en restant dans son couloir.",
+      material: "Craie/cendre pour 3 à 4 couloirs, 2 repères d'arrivée, sifflet.",
+      altMaterial: "Couloirs tracés au bâton sur sol meuble ; bouteilles remplies de sable comme repères.",
+      safety: "Sol plat sans cailloux ; zone de freinage libre de 10 m après la ligne ; retour par les côtés.",
+      steps: [
+        { title: "1. Prise en main", ratio: 0.08, checklist: ["Appel à l'ombre et vérification des dispenses.", "Inspection rapide du sol (pierres, verre).", "Annonce de l'objectif : « Réagir vite et courir droit »."], instruction: "Alignez les élèves et montrez le signal de départ (bras abaissé ou sifflet) ainsi que la zone de freinage.", adaptGrand: "Formez 4 équipes dès l'appel pour limiter l'attente.", adaptMat: "Tracez 4 lignes parallèles au bâton ou à la craie." },
+        { title: "2. Échauffement", ratio: 0.18, checklist: ["Marche active + trottinement 2 min.", "Mobilisation chevilles, genoux, hanches, épaules.", "2 accélérations progressives non maximales sur 15 m."], instruction: "Pas de sprint maximal à froid. Insistez sur le balancier actif des bras (coudes à 90°).", adaptGrand: "Par vagues de 10 sur la largeur de la cour.", adaptMat: "Aucun matériel nécessaire." },
+        { title: "3. Apprentissage", ratio: 0.20, checklist: ["Démonstration du départ debout (pied fort devant).", "Réaction au signal sur 15 m.", "Critères : regard devant + franchir la ligne sans freiner avant."], instruction: "Consigne courte : « À vos marques… Prêts… Partez ! ». Corrigez un seul point à la fois.", adaptGrand: "4 à 6 départs simultanés.", adaptMat: "Un élève starter avec un foulard." },
+        { title: "4. Ateliers", ratio: 0.30, checklist: ["Course de 30–40 m en couloir.", "Défis de réaction par binômes.", "2 min de récupération entre chaque sprint."], instruction: "Retour en marchant par l'extérieur des couloirs pour éviter toute collision.", adaptGrand: "2 pistes parallèles avec élève responsable à l'arrivée.", adaptMat: "Repères visuels tous les 10 m." },
+        { title: "5. Simulation CFEE", ratio: 0.16, checklist: ["Passage chronométré par vagues de 3 ou 4.", "Maintien de l'effort après la ligne."], instruction: "Utilisez l'onglet Chrono Pro pour relever les temps et les attribuer en 2 clics.", adaptGrand: "Chronométrage par vagues.", adaptMat: "Chrono intégré dans l'app." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Marche lente + respiration profonde.", "Bilan oral : qu'est-ce qui aide à partir vite ?", "Hydratation."], instruction: "Félicitez l'engagement et nommez un progrès concret du groupe.", adaptGrand: "Rassemblement à l'ombre.", adaptMat: "Ramassage des repères." }
+      ]
+    },
+    {
+      id: "longueur", name: "Saut en longueur", type: "CFEE", family: "Athlétisme",
+      goal: "Enchaîner course d'élan régulière, impulsion d'un pied et réception équilibrée.",
+      material: "Zone de sable ameubli, ligne d'appel, râteau, mètre ruban.",
+      altMaterial: "Terre souple ratissée, corde ou bande de tissu pour la zone d'appel.",
+      safety: "Sable meuble sans cailloux ; 1 seul sauteur à la fois ; dégager la fosse par le côté.",
+      steps: [
+        { title: "1. Prise en main", ratio: 0.08, checklist: ["Ratisser la zone de chute et retirer tout objet dur.", "Règle d'or : un seul sauteur quand la zone est vide.", "Annoncer l'objectif du jour."], instruction: "Placez la file d'attente à 3 mètres derrière le départ de l'élan.", adaptGrand: "1 atelier saut + 1 atelier bonds sur place.", adaptMat: "Zone d'appel large (50 cm) à la craie." },
+        { title: "2. Échauffement", ratio: 0.18, checklist: ["Trottinement 2 min + rotations articulaires.", "Petits rebonds pieds joints et cloche-pied.", "3 foulées bondissantes légères."], instruction: "Insistez sur la flexion souple des genoux à chaque réception.", adaptGrand: "En lignes espacées.", adaptMat: "Aucun matériel." },
+        { title: "3. Apprentissage", ratio: 0.22, checklist: ["Saut sans élan pour stabiliser la réception.", "Identifier son pied d'appel.", "Élan court (5-7 foulées) et poussée vers le haut."], instruction: "Regard devant, montée des bras à l'impulsion, réception sur les deux pieds.", adaptGrand: "Préparation rapide du suivant sur le repère.", adaptMat: "Carton léger après l'appel pour inciter à monter." },
+        { title: "4. Ateliers", ratio: 0.28, checklist: ["Élan de 8-10 foulées dans la zone d'appel.", "Atelier d'attente active : bonds dans cerceaux/tracés.", "Ratisser régulièrement."], instruction: "Accélération progressive sans piétiner devant la zone d'appel.", adaptGrand: "Un élève responsable du râteau.", adaptMat: "Cercles tracés à la craie." },
+        { title: "5. Mesure CFEE", ratio: 0.16, checklist: ["2 essais mesurés par élève (meilleur retenu).", "Sortie de fosse vers l'avant ou le côté."], instruction: "Mesurer perpendiculairement à la trace la plus proche de l'appel.", adaptGrand: "Zones de couleur au sol (1m, 2m, 3m).", adaptMat: "Ficelle graduée au mètre." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Étirements doux mollets/cuisses.", "Bilan oral et hydratation."], instruction: "Valorisez les progrès personnels.", adaptGrand: "Bilan à l'ombre.", adaptMat: "Rangement du matériel." }
+      ]
+    },
+    {
+      id: "lancer", name: "Lancer d'adresse", type: "CFEE", family: "Athlétisme",
+      goal: "Envoyer un objet léger avec précision vers une cible en sécurité totale.",
+      material: "Balles souples/tennis, cibles ou cerceaux, plots.",
+      altMaterial: "Chaussettes remplies de sable, bouteilles vides en quilles, cibles à la craie.",
+      safety: "SÉCURITÉ ABSOLUE : lancer et ramasser UNIQUEMENT au signal. Jamais de pierres ni bâtons.",
+      steps: [
+        { title: "1. Sécurité absolue", ratio: 0.10, checklist: ["Tracer la ligne de lancer.", "Faire répéter les 2 signaux : « Lancez ! » et « Ramassez ! ».", "Vérifier l'absence de pierres ou objets durs."], instruction: "Personne ne franchit la ligne avant le coup de sifflet de récupération.", adaptGrand: "Lanceurs espacés de 1,5 m sur une ligne.", adaptMat: "Balles souples chaussette + sable." },
+        { title: "2. Échauffement", ratio: 0.16, checklist: ["Rotations poignets, coudes, épaules.", "Passes courtes à deux mains.", "Lancers en cloche légers."], instruction: "Bien préparer l'épaule avant de viser loin.", adaptGrand: "Deux lignes face à face.", adaptMat: "1 balle pour 2 ou 4." },
+        { title: "3. Apprentissage", ratio: 0.22, checklist: ["Pied opposé devant, bras armé en arrière.", "Viser cible large à 4-5 m.", "Garder l'équilibre derrière la ligne."], instruction: "Accompagner le geste du bras vers la cible après le lâcher.", adaptGrand: "Vagues de 6 à 8 lanceurs.", adaptMat: "Cible concentrique à la craie." },
+        { title: "4. Ateliers", ratio: 0.28, checklist: ["Viser zones à 6 m, 8 m, 10 m.", "Faire tomber des quilles-bouteilles.", "Respect strict des 2 signaux."], instruction: "Adapter la distance ou la taille de la cible selon la réussite.", adaptGrand: "Un élève compte les points par couloir.", adaptMat: "Bouteilles lestées d'un fond de sable." },
+        { title: "5. Évaluation", ratio: 0.16, checklist: ["3 à 5 lancers comptabilisés par élève.", "Saisie du score dans l'onglet Suivi."], instruction: "Valorisez le calme et la concentration avant chaque lancer.", adaptGrand: "Défi par équipes de 5.", adaptMat: "Comptage sur ardoise." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Ramassage complet des balles.", "Bilan précision et hydratation."], instruction: "Compter le matériel avant de quitter le terrain.", adaptGrand: "Appel rapide.", adaptMat: "Rangement." }
+      ]
+    },
+    {
+      id: "hauteur", name: "Hauteur / Triple saut", type: "CFEE", family: "Athlétisme",
+      goal: "Coordonner l'élan et l'impulsion verticale ou les 3 bonds enchaînés.",
+      material: "Poteaux + élastique, tapis ou sable ; repères au sol.",
+      altMaterial: "Élastique tendu (jamais de barre rigide sans tapis) ; zones tracées au sol pour le triple saut.",
+      safety: "Hauteur : élastique uniquement. Sans tapis épais/sable, privilégier le triple saut.",
+      steps: [
+        { title: "1. Sécurité", ratio: 0.08, checklist: ["Vérifier élastique et réception souple.", "Interdire tout saut tête la première."], instruction: "Privilégiez le ciseau en hauteur (sûr sans tapis dorsal).", adaptGrand: "Passage et observation alternés.", adaptMat: "Élastique entre deux piquets." },
+        { title: "2. Échauffement", ratio: 0.18, checklist: ["Course lente 2 min + chevilles/genoux.", "Sauts verticaux bras levés.", "Petits bonds droite-droite-gauche."], instruction: "Contact pied au sol bref et dynamique.", adaptGrand: "En colonnes espacées.", adaptMat: "Aucun matériel." },
+        { title: "3. Apprentissage", ratio: 0.22, checklist: ["Hauteur : franchissement en ciseau.", "Triple saut : cloche-pied → foulée → saut."], instruction: "Répéter d'abord le rythme à vide (« droite, droite, gauche, deux pieds »).", adaptGrand: "Répétition rythmique collective.", adaptMat: "Repères de couleur au sol." },
+        { title: "4. Ateliers", ratio: 0.28, checklist: ["Monter l'élastique progressivement.", "Allonger l'élan au triple saut."], instruction: "Pas d'élimination directe : chacun progresse à son palier.", adaptGrand: "2 hauteurs d'élastiques.", adaptMat: "3 zones tracées au sol." },
+        { title: "5. Réussite", ratio: 0.16, checklist: ["Valider sa meilleure hauteur ou distance.", "Encouragements collectifs."], instruction: "Valorisez la qualité technique du saut.", adaptGrand: "Validation par paliers.", adaptMat: "Mesure au ruban." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Marche calme et relâchement.", "Bilan et hydratation."], instruction: "Retour en classe apaisé.", adaptGrand: "À l'ombre.", adaptMat: "Rangement." }
+      ]
+    },
+    {
+      id: "endurance", name: "Course d'endurance", type: "CM2", family: "Athlétisme",
+      goal: "Maintenir une allure régulière pendant 6 à 12 minutes sans s'épuiser.",
+      material: "4 plots pour circuit (100-200 m), chrono, sifflet.",
+      altMaterial: "4 bouteilles de sable ou pierres peintes aux coins de la cour.",
+      safety: "Surveiller essoufflement/pâleur ; marche autorisée à tout moment ; eau disponible.",
+      steps: [
+        { title: "1. Prise en main", ratio: 0.08, checklist: ["Vérifier dispenses (asthme, fatigue).", "Règle : pouvoir parler en courant.", "Sens du circuit."], instruction: "Objectif : tenir la durée, pas battre les camarades.", adaptGrand: "2 vagues (coureurs / observateurs).", adaptMat: "Circuit autour de la cour." },
+        { title: "2. Mise en train", ratio: 0.15, checklist: ["Marche rapide 2 min.", "Mobilisation douce.", "Trottinement très lent 1 min."], instruction: "Respiration calme et régulière.", adaptGrand: "File souple sans bousculade.", adaptMat: "Aucun matériel." },
+        { title: "3. Trouver son allure", ratio: 0.22, checklist: ["Course 3 min à allure régulière.", "Pause marche 2 min."], instruction: "Si on ne peut plus dire une phrase courte, on ralentit.", adaptGrand: "Binômes coureur + observateur.", adaptMat: "Annoncer chaque minute." },
+        { title: "4. Contrat d'effort", ratio: 0.32, checklist: ["Bloc de 6 à 10 min à allure constante.", "Alternance course/marche si besoin."], instruction: "Encouragez la régularité de tous sans stigmatiser.", adaptGrand: "3 groupes d'allure.", adaptMat: "1 bâtonnet/caillou par tour." },
+        { title: "5. Bilan personnel", ratio: 0.13, checklist: ["Compter les tours réalisés.", "Auto-évaluation de la régularité."], instruction: "Pas de classement public des derniers.", adaptGrand: "Annonce par binôme.", adaptMat: "Compter les bâtonnets." },
+        { title: "6. Retour au calme", ratio: 0.10, checklist: ["Marche lente 2 min (ne pas s'asseoir tout de suite).", "Hydratation."], instruction: "Attendre le retour au calme du souffle.", adaptGrand: "À l'ombre.", adaptMat: "Ramassage." }
+      ]
+    },
+    {
+      id: "relais", name: "Course de relais", type: "CM2", family: "Athlétisme",
+      goal: "Transmettre un témoin en mouvement dans une zone délimitée.",
+      material: "Témoins légers, plots pour zones de transmission.",
+      altMaterial: "Bâtons lisses ou petites bouteilles en plastique.",
+      safety: "Interdiction de lancer le témoin ; rester dans son couloir après la passe.",
+      steps: [
+        { title: "1. Organisation", ratio: 0.08, checklist: ["Équipes équilibrées de 4.", "Interdiction de lancer le témoin.", "Zones tracées."], instruction: "Donneur annonce « Hop ! », receveur tend la main arrière.", adaptGrand: "6 à 8 équipes en parallèle.", adaptMat: "Petites bouteilles légères." },
+        { title: "2. Échauffement", ratio: 0.18, checklist: ["Trottinement en équipe avec passes.", "Petites accélérations 15 m."], instruction: "Travailler l'attention entre équipiers.", adaptGrand: "En colonnes.", adaptMat: "1 témoin par équipe." },
+        { title: "3. Transmission", ratio: 0.22, checklist: ["Passe à l'arrêt puis en marchant.", "Passe en trottinant dans la zone."], instruction: "Le receveur regarde devant lui et ne se retourne pas.", adaptGrand: "Par vagues.", adaptMat: "Zone de 5 m à la craie." },
+        { title: "4. Relais progressifs", ratio: 0.28, checklist: ["Relais navette 20 m.", "Relais en ligne avec zone de 8 m."], instruction: "Si le témoin tombe, le coureur le ramasse et continue.", adaptGrand: "Courses courtes et dynamiques.", adaptMat: "Repères au sol." },
+        { title: "5. Défi équipes", ratio: 0.16, checklist: ["2 manches chronométrées.", "Valoriser la fluidité."], instruction: "Mettre en avant l'esprit d'équipe.", adaptGrand: "Encouragements derrière la ligne.", adaptMat: "Chrono Pro de l'app." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Marche calme et bilan.", "Hydratation."], instruction: "Féliciter la meilleure communication.", adaptGrand: "Rassemblement rapide.", adaptMat: "Rangement." }
+      ]
+    },
+    {
+      id: "collectifs", name: "Jeux collectifs", type: "CM2", family: "Sports Co.",
+      goal: "Progresser vers la cible par passes et démarquages en respectant les règles.",
+      material: "Ballons adaptés, chasubles/foulards, plots, cibles.",
+      altMaterial: "Cerceaux au sol ou plots pour buts ; foulards noués au bras.",
+      safety: "Terrain dégagé ; zéro contact brutal ; arbitrage clair et juste.",
+      steps: [
+        { title: "1. Règles d'or", ratio: 0.08, checklist: ["Équipes de 4c4 ou 5c5.", "3 règles : zéro contact, pas de marcher, sortie = remise en jeu."], instruction: "Petites équipes = plus de ballons touchés par élève.", adaptGrand: "2 petits terrains parallèles.", adaptMat: "Limites tracées à la craie." },
+        { title: "2. Échauffement", ratio: 0.18, checklist: ["Dribble et passes à deux mains.", "Jeu des 10 passes."], instruction: "Lever la tête pour voir ses partenaires.", adaptGrand: "1 ballon pour 4-5.", adaptMat: "Ballons adaptés." },
+        { title: "3. Passe & va", ratio: 0.22, checklist: ["2 contre 1 vers la cible.", "Se démarquer dans un espace libre."], instruction: "Passer au partenaire démarqué plutôt que foncer seul.", adaptGrand: "Rotations sur deux demi-terrains.", adaptMat: "Zone d'en-but au sol." },
+        { title: "4. Petits matchs", ratio: 0.28, checklist: ["Matchs courts de 4-5 min.", "Arbitrage tournant par les élèves."], instruction: "Bonus +1 pt si toute l'équipe touche le ballon avant le tir.", adaptGrand: "Tournoi rapide 3-4 équipes.", adaptMat: "Sifflet." },
+        { title: "5. Finale", ratio: 0.16, checklist: ["Manche finale fair-play."], instruction: "Valoriser les belles passes et le respect de l'arbitre.", adaptGrand: "Applaudissements mutuels.", adaptMat: "Chrono." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Poignée de main fair-play.", "Bilan et hydratation."], instruction: "Compter les ballons et chasubles.", adaptGrand: "Au centre.", adaptMat: "Rangement." }
+      ]
+    },
+    {
+      id: "gymnastique", name: "Gymnastique & Équilibre", type: "CM2", family: "Gymnastique",
+      goal: "Maîtriser équilibre, appuis et enchaîner 3 actions avec contrôle.",
+      material: "Tapis de gym ou nattes propres, lignes au sol.",
+      altMaterial: "Nattes épaisses sur sol plat ; postures et équilibres si pas de tapis.",
+      safety: "Roulades UNIQUEMENT sur tapis avec parade. Vider poches, retirer lunettes/montres.",
+      steps: [
+        { title: "1. Sécurité", ratio: 0.08, checklist: ["Vider les poches, retirer objets durs.", "Instaurer un climat calme."], instruction: "La gym exige du contrôle et de la concentration.", adaptGrand: "4-5 élèves par tapis/ligne.", adaptMat: "Équilibres sur nattes." },
+        { title: "2. Échauffement", ratio: 0.20, checklist: ["Poignets, coudes, dos, chevilles.", "Déplacements quadrupédiques."], instruction: "Bien préparer les poignets avant les appuis.", adaptGrand: "Ensemble.", adaptMat: "Aucun matériel." },
+        { title: "3. Postures", ratio: 0.22, checklist: ["Tenir 3 équilibres 3 secondes.", "Marcher sur ligne droite."], instruction: "Corps gainé, regard fixe devant soi.", adaptGrand: "Binômes (un réalise, un compte 1-2-3).", adaptMat: "Ligne à la craie." },
+        { title: "4. Enchaînement", ratio: 0.28, checklist: ["3 éléments : Départ → Action → Fin tenue 3 s.", "Roulade avant menton rentré (si tapis)."], instruction: "Marquer clairement le début et la fin immobile.", adaptGrand: "3 ateliers en rotation.", adaptMat: "Nattes propres." },
+        { title: "5. Présentation", ratio: 0.14, checklist: ["Présentation devant son groupe.", "Observation bienveillante."], instruction: "Valoriser la fluidité et la propreté.", adaptGrand: "Vagues de 4.", adaptMat: "Espace dégagé." },
+        { title: "6. Retour au calme", ratio: 0.08, checklist: ["Respiration abdominale.", "Bilan et rangement."], instruction: "Retour en classe calme.", adaptGrand: "Assis en cercle.", adaptMat: "Rangement nattes." }
+      ]
+    }
+  ];
+
+  // ==========================================================
+  // INDEXEDDB LOCAL DATABASE (eps_cm2_db)
+  // ==========================================================
+  const DB_NAME = "eps_cm2_senegal_db";
+  const DB_VERSION = 1;
+  let db = null;
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const d = e.target.result;
+        if (!d.objectStoreNames.contains("observations")) {
+          d.createObjectStore("observations", { keyPath: "id", autoIncrement: true });
+        }
+        if (!d.objectStoreNames.contains("fiches")) {
+          d.createObjectStore("fiches", { keyPath: "id", autoIncrement: true });
+        }
+        if (!d.objectStoreNames.contains("documents")) {
+          d.createObjectStore("documents", { keyPath: "id", autoIncrement: true });
+        }
+      };
+      req.onsuccess = (e) => {
+        db = e.target.result;
+        resolve(db);
+      };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function dbGetAll(storeName) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result.reverse());
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbAdd(storeName, item) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).add(item);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbDelete(storeName, id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).delete(id);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function dbClear(storeName) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).clear();
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  // App State
+  let currentActivityId = ACTIVITIES[0].id;
+  let currentStepIdx = 0;
+  let stepCheckState = {};
+  let stepTimerSeconds = 300;
+  let stepTimerTotal = 300;
+  let stepTimerInterval = null;
+  let stepTimerRunning = false;
+
+  let chronoStartTs = 0;
+  let chronoElapsed = 0;
+  let chronoRaf = null;
+  let chronoRunning = false;
+  let chronoLaps = [];
+  let pendingAssignTime = "";
+
+  let records = [];
+  let savedFiches = [];
+  let importedDocs = [];
+
+  const SESSIONS_KEY = "eps_cm2_senegal_sessions_v2";
+  const THEME_KEY = "eps_cm2_senegal_theme_v2";
+  let sessionsDone = parseInt(localStorage.getItem(SESSIONS_KEY) || "0", 10) || 0;
+
+  // Theme
+  document.documentElement.setAttribute("data-theme", localStorage.getItem(THEME_KEY) || "light");
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem(THEME_KEY, next);
+    showToast(next === "dark" ? "Mode sombre activé" : "Mode clair activé");
+  });
+
+  function showToast(msg) {
+    const container = document.getElementById("toast-container");
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.textContent = msg;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(-6px)";
+      el.style.transition = "all 0.2s ease";
+      setTimeout(() => el.remove(), 220);
+    }, 2400);
+  }
+
+  function playBeep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(1860, ctx.currentTime);
+      gain.gain.setValueAtTime(0.24, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.32);
+    } catch (e) {}
+  }
+
+  function getActivity() {
+    return ACTIVITIES.find(a => a.id === currentActivityId) || ACTIVITIES[0];
+  }
+
+  function formatMMSS(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function getStepDurationSeconds(step) {
+    const totalMin = parseInt(document.getElementById("sel-duration").value, 10) || 45;
+    return Math.max(60, Math.round(totalMin * 60 * step.ratio));
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  function renderActivityGrid() {
+    const grid = document.getElementById("activity-grid");
+    const stSelect = document.getElementById("st-activity");
+    grid.innerHTML = "";
+    stSelect.innerHTML = "";
+
+    ACTIVITIES.forEach(act => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "act-chip" + (act.id === currentActivityId ? " selected" : "");
+      btn.innerHTML = `
+        <div class="act-chip-top">
+          <span class="badge ${act.type === "CFEE" ? "badge-cfee" : "badge-prog"}">${act.type}</span>
+          <span class="muted" style="font-size:0.74rem;">${act.family}</span>
+        </div>
+        <div class="act-chip-title">${act.name}</div>
+      `;
+      btn.onclick = () => {
+        currentActivityId = act.id;
+        currentStepIdx = 0;
+        renderActivityGrid();
+        renderActivityMeta();
+        renderStep();
+        resetStepTimer();
+      };
+      grid.appendChild(btn);
+
+      const opt = document.createElement("option");
+      opt.value = act.name;
+      opt.textContent = act.name;
+      stSelect.appendChild(opt);
+    });
+  }
+
+  function renderActivityMeta() {
+    const act = getActivity();
+    const mode = document.getElementById("sel-group").value;
+    const mat = mode === "adapte" ? act.altMaterial : act.material;
+    document.getElementById("activity-meta").innerHTML = `
+      <div class="callout callout-primary" style="margin-bottom:8px;">
+        <div><strong>Objectif :</strong> ${act.goal}<br><strong>Matériel :</strong> ${mat}</div>
+      </div>
+      <div class="callout callout-accent" style="margin-bottom:0;">
+        <div><strong>Sécurité :</strong> ${act.safety}</div>
+      </div>
+    `;
+  }
+
+  function updateRing() {
+    const ring = document.getElementById("timer-ring");
+    const circumference = 201.06;
+    const ratio = stepTimerTotal > 0 ? stepTimerSeconds / stepTimerTotal : 0;
+    ring.style.strokeDashoffset = String(circumference * (1 - ratio));
+  }
+
+  function resetStepTimer(autoStop = true) {
+    if (autoStop && stepTimerInterval) {
+      clearInterval(stepTimerInterval);
+      stepTimerInterval = null;
+      stepTimerRunning = false;
+      document.getElementById("btn-step-timer-toggle").textContent = "Démarrer";
+    }
+    const step = getActivity().steps[currentStepIdx];
+    stepTimerTotal = getStepDurationSeconds(step);
+    stepTimerSeconds = stepTimerTotal;
+    document.getElementById("step-timer-display").textContent = formatMMSS(stepTimerSeconds);
+    document.getElementById("timer-step-label").textContent = step.title;
+    updateRing();
+  }
+
+  function renderStep() {
+    const act = getActivity();
+    const step = act.steps[currentStepIdx];
+    const mode = document.getElementById("sel-group").value;
+    const bar = document.getElementById("stepper-bar");
+    bar.innerHTML = "";
+
+    act.steps.forEach((s, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-tab" + (idx === currentStepIdx ? " current" : idx < currentStepIdx ? " done" : "");
+      const mins = Math.round(getStepDurationSeconds(s) / 60);
+      b.innerHTML = `Étape ${idx + 1}<br><span style="font-weight:400;opacity:0.85;">~${mins} min</span>`;
+      b.onclick = () => {
+        currentStepIdx = idx;
+        renderStep();
+        resetStepTimer();
+      };
+      bar.appendChild(b);
+    });
+
+    let adapt = "";
+    if (mode === "grand") adapt = `<div class="callout callout-blue"><div><strong>Grand groupe :</strong> ${step.adaptGrand}</div></div>`;
+    if (mode === "adapte") adapt = `<div class="callout callout-blue"><div><strong>Matériel local :</strong> ${step.adaptMat}</div></div>`;
+
+    let checks = "";
+    step.checklist.forEach((item, i) => {
+      const key = `${act.id}_${currentStepIdx}_${i}`;
+      const isChecked = !!stepCheckState[key];
+      checks += `
+        <div class="check-card ${isChecked ? "checked" : ""}" data-key="${key}">
+          <div class="check-box">${isChecked ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ""}</div>
+          <div>${item}</div>
+        </div>
+      `;
+    });
+
+    document.getElementById("step-content").innerHTML = `
+      <h3 style="font-size:1.08rem;">${step.title}</h3>
+      <div class="callout callout-primary"><div><strong>Consigne terrain :</strong> ${step.instruction}</div></div>
+      ${adapt}
+      <div class="muted" style="font-weight:650; margin:10px 0 8px;">Points de contrôle :</div>
+      ${checks}
+    `;
+
+    document.querySelectorAll(".check-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.key;
+        stepCheckState[key] = !stepCheckState[key];
+        renderStep();
+      });
+    });
+
+    document.getElementById("btn-prev-step").disabled = currentStepIdx === 0;
+    document.getElementById("btn-next-step").textContent = currentStepIdx === act.steps.length - 1 ? "Terminer la séance ✓" : "Étape suivante →";
+  }
+
+  document.getElementById("btn-step-timer-toggle").addEventListener("click", () => {
+    const btn = document.getElementById("btn-step-timer-toggle");
+    if (stepTimerRunning) {
+      clearInterval(stepTimerInterval);
+      stepTimerInterval = null;
+      stepTimerRunning = false;
+      btn.textContent = "Reprendre";
+    } else {
+      stepTimerRunning = true;
+      btn.textContent = "Pause";
+      stepTimerInterval = setInterval(() => {
+        if (stepTimerSeconds > 0) {
+          stepTimerSeconds--;
+          document.getElementById("step-timer-display").textContent = formatMMSS(stepTimerSeconds);
+          updateRing();
+          if (stepTimerSeconds === 0) {
+            playBeep();
+            clearInterval(stepTimerInterval);
+            stepTimerInterval = null;
+            stepTimerRunning = false;
+            btn.textContent = "Terminé";
+            showToast("Temps de l'étape écoulé !");
+          }
+        }
+      }, 1000);
+    }
+  });
+
+  document.getElementById("btn-step-timer-reset").addEventListener("click", () => resetStepTimer(true));
+  document.getElementById("btn-beep-test").addEventListener("click", playBeep);
+
+  document.getElementById("btn-prev-step").addEventListener("click", () => {
+    if (currentStepIdx > 0) { currentStepIdx--; renderStep(); resetStepTimer(); }
+  });
+
+  document.getElementById("btn-next-step").addEventListener("click", () => {
+    const act = getActivity();
+    if (currentStepIdx < act.steps.length - 1) {
+      currentStepIdx++;
+      renderStep();
+      resetStepTimer();
+    } else {
+      playBeep();
+      sessionsDone++;
+      localStorage.setItem(SESSIONS_KEY, String(sessionsDone));
+      updateKPIs();
+      showToast(`Séance « ${act.name} » terminée !`);
+    }
+  });
+
+  document.getElementById("sel-duration").addEventListener("change", () => { renderStep(); resetStepTimer(); });
+  document.getElementById("sel-group").addEventListener("change", () => { renderActivityMeta(); renderStep(); });
+
+  function renderFiches() {
+    document.getElementById("fiches-container").innerHTML = ACTIVITIES.map((act, i) => `
+      <details class="pro-details" ${i === 0 ? "open" : ""}>
+        <summary>
+          <span>${act.name}</span>
+          <span class="badge ${act.type === "CFEE" ? "badge-cfee" : "badge-prog"}">${act.type}</span>
+        </summary>
+        <div style="margin-top:10px; font-size:0.9rem;">
+          <p style="margin:4px 0;"><strong>Objectif :</strong> ${act.goal}</p>
+          <p style="margin:4px 0;"><strong>Matériel :</strong> ${act.material}</p>
+          <p style="margin:4px 0;"><strong>Substitution locale :</strong> ${act.altMaterial}</p>
+          <p style="margin:4px 0;"><strong>Sécurité :</strong> ${act.safety}</p>
+        </div>
+      </details>
+    `).join("");
+  }
+
+  // Chrono
+  function formatChronoMs(ms) {
+    const totalCs = Math.floor(ms / 10);
+    const cs = totalCs % 100;
+    const totalSec = Math.floor(totalCs / 100);
+    const s = totalSec % 60;
+    const m = Math.floor(totalSec / 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+  }
+
+  function tickChrono() {
+    if (!chronoRunning) return;
+    chronoElapsed = performance.now() - chronoStartTs;
+    document.getElementById("field-chrono-display").textContent = formatChronoMs(chronoElapsed);
+    chronoRaf = requestAnimationFrame(tickChrono);
+  }
+
+  function renderLaps() {
+    const container = document.getElementById("lap-container");
+    if (chronoLaps.length === 0) {
+      container.innerHTML = `<div class="muted" style="padding:14px; text-align:center;">Aucun passage enregistré pour le moment.</div>`;
+      return;
+    }
+    container.innerHTML = chronoLaps.map((t, idx) => `
+      <div class="lap-item">
+        <div>
+          <span class="muted" style="margin-right:10px;">#${idx + 1}</span>
+          <strong style="font-size:1.05rem;">${t}</strong>
+        </div>
+        <button class="btn btn-soft" style="padding:6px 12px; font-size:0.82rem;" data-time="${t}">Attribuer →</button>
+      </div>
+    `).reverse().join("");
+
+    container.querySelectorAll("button[data-time]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pendingAssignTime = btn.dataset.time;
+        document.getElementById("modal-time-label").textContent = "Temps relevé : " + pendingAssignTime;
+        document.getElementById("m-student").value = "";
+        document.getElementById("assign-modal").classList.add("open");
+        document.getElementById("m-student").focus();
+      });
+    });
+  }
+
+  document.getElementById("btn-chrono-start").addEventListener("click", () => {
+    const btn = document.getElementById("btn-chrono-start");
+    const lapBtn = document.getElementById("btn-chrono-lap");
+    if (chronoRunning) {
+      chronoRunning = false;
+      cancelAnimationFrame(chronoRaf);
+      btn.textContent = "Reprendre";
+      lapBtn.disabled = true;
+    } else {
+      chronoStartTs = performance.now() - chronoElapsed;
+      chronoRunning = true;
+      btn.textContent = "Arrêter";
+      lapBtn.disabled = false;
+      tickChrono();
+    }
+  });
+
+  document.getElementById("btn-chrono-lap").addEventListener("click", () => {
+    chronoLaps.push(formatChronoMs(chronoElapsed));
+    renderLaps();
+    showToast("Passage #" + chronoLaps.length + " enregistré");
+  });
+
+  document.getElementById("btn-chrono-reset").addEventListener("click", () => {
+    chronoRunning = false;
+    cancelAnimationFrame(chronoRaf);
+    chronoElapsed = 0;
+    chronoLaps = [];
+    document.getElementById("field-chrono-display").textContent = "00:00.00";
+    document.getElementById("btn-chrono-start").textContent = "Démarrer";
+    document.getElementById("btn-chrono-lap").disabled = true;
+    renderLaps();
+  });
+
+  document.getElementById("btn-modal-cancel").addEventListener("click", () => {
+    document.getElementById("assign-modal").classList.remove("open");
+  });
+
+  document.getElementById("btn-modal-save").addEventListener("click", async () => {
+    const name = document.getElementById("m-student").value.trim();
+    if (!name) { showToast("Saisissez le nom de l'élève"); return; }
+    await dbAdd("observations", {
+      date: new Date().toLocaleDateString("fr-FR"),
+      name,
+      activity: getActivity().name,
+      perf: pendingAssignTime,
+      level: document.getElementById("m-level").value,
+      note: "Mesure chronomètre terrain"
+    });
+    await refreshAllFromDB();
+    document.getElementById("assign-modal").classList.remove("open");
+    showToast("Chrono attribué à " + name);
+  });
+
+  // Observations CRUD
+  function updateKPIs() {
+    document.getElementById("kpi-total").textContent = String(records.length);
+    const mastered = records.filter(r => r.level === "Maîtrisé").length;
+    const pct = records.length ? Math.round((mastered / records.length) * 100) : 0;
+    document.getElementById("kpi-mastery").textContent = pct + " %";
+    document.getElementById("kpi-sessions").textContent = String(sessionsDone);
+    document.getElementById("sessions-done-badge").textContent = `${sessionsDone} séance(s) terminée(s)`;
+
+    document.getElementById("count-fiches").textContent = String(savedFiches.length);
+    document.getElementById("count-docs").textContent = String(importedDocs.length);
+    document.getElementById("db-stat-obs").textContent = String(records.length);
+    document.getElementById("db-stat-fiches").textContent = String(savedFiches.length);
+    document.getElementById("db-stat-docs").textContent = String(importedDocs.length);
+  }
+
+  function renderRecords() {
+    const query = (document.getElementById("search-records").value || "").toLowerCase().trim();
+    const tbody = document.getElementById("records-tbody");
+    tbody.innerHTML = "";
+
+    const filtered = records.filter(r =>
+      !query || r.name.toLowerCase().includes(query) || r.activity.toLowerCase().includes(query)
+    );
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="muted" style="text-align:center; padding:18px;">Aucune observation trouvée.</td></tr>`;
+      return;
+    }
+
+    filtered.forEach(r => {
+      const badgeCls = r.level === "Maîtrisé" ? "badge-prog" : r.level === "En cours" ? "badge-blue" : "badge-danger";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="muted">${escapeHtml(r.date)}</td>
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td>${escapeHtml(r.activity)}</td>
+        <td style="font-variant-numeric:tabular-nums;">${escapeHtml(r.perf || "—")}</td>
+        <td><span class="badge ${badgeCls}">${escapeHtml(r.level)}</span></td>
+        <td class="muted">${escapeHtml(r.note || "—")}</td>
+        <td class="no-print"><button class="btn btn-danger-soft" style="padding:4px 10px;">×</button></td>
+      `;
+      tr.querySelector("button").onclick = async () => {
+        await dbDelete("observations", r.id);
+        await refreshAllFromDB();
+        showToast("Observation supprimée");
+      };
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById("search-records").addEventListener("input", renderRecords);
+
+  document.getElementById("btn-add-record").addEventListener("click", async () => {
+    const name = document.getElementById("st-name").value.trim();
+    if (!name) { showToast("Veuillez saisir un nom ou code élève"); return; }
+    await dbAdd("observations", {
+      date: new Date().toLocaleDateString("fr-FR"),
+      name,
+      activity: document.getElementById("st-activity").value,
+      perf: document.getElementById("st-perf").value.trim(),
+      level: document.getElementById("st-level").value,
+      note: document.getElementById("st-note").value.trim()
+    });
+    document.getElementById("st-name").value = "";
+    document.getElementById("st-perf").value = "";
+    document.getElementById("st-note").value = "";
+    await refreshAllFromDB();
+    showToast("Observation enregistrée en base !");
+  });
+
+  document.getElementById("btn-export-csv").addEventListener("click", () => {
+    if (records.length === 0) { showToast("Aucune donnée à exporter"); return; }
+    const rows = [["Date", "Eleve", "Activite", "Mesure", "Niveau", "Observation"], ...records.map(r => [r.date, r.name, r.activity, r.perf, r.level, r.note])];
+    const csv = rows.map(row => row.map(v => '"' + String(v || "").replaceAll('"', '""') + '"').join(";")).join("\n");
+    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "suivi-eps-cm2-senegal.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Fichier CSV téléchargé !");
+  });
+
+  document.getElementById("btn-clear-records").addEventListener("click", async () => {
+    if (records.length === 0) return;
+    if (confirm("Effacer toutes les observations de la base ?")) {
+      await dbClear("observations");
+      await refreshAllFromDB();
+      showToast("Observations effacées");
+    }
+  });
+
+  // ==========================================================
+  // FICHES & DOCUMENTS VAULT (IndexedDB)
+  // ==========================================================
+  document.getElementById("btn-prefill-fiche").addEventListener("click", () => {
+    const act = getActivity();
+    document.getElementById("f-date").value = "CM2 — " + new Date().toLocaleDateString("fr-FR");
+    document.getElementById("f-theme").value = `${act.name} (${act.type})`;
+    document.getElementById("f-obj").value = act.goal;
+    document.getElementById("f-mat").value = document.getElementById("sel-group").value === "adapte" ? act.altMaterial : act.material;
+    document.getElementById("f-deroule").value = act.steps.map(s => `${s.title} : ${s.instruction}`).join("\n");
+    document.getElementById("f-secu").value = act.safety;
+    showToast("Fiche pré-remplie !");
+  });
+
+  document.getElementById("btn-save-fiche").addEventListener("click", async () => {
+    const theme = document.getElementById("f-theme").value.trim() || "Fiche sans titre";
+    await dbAdd("fiches", {
+      savedAt: new Date().toLocaleString("fr-FR"),
+      date: document.getElementById("f-date").value.trim(),
+      theme,
+      obj: document.getElementById("f-obj").value.trim(),
+      mat: document.getElementById("f-mat").value.trim(),
+      deroule: document.getElementById("f-deroule").value.trim(),
+      secu: document.getElementById("f-secu").value.trim()
+    });
+    await refreshAllFromDB();
+    showToast("Fiche sauvegardée dans la base !");
+  });
+
+  function renderSavedFiches() {
+    const list = document.getElementById("saved-fiches-list");
+    if (savedFiches.length === 0) {
+      list.innerHTML = `<div class="muted" style="padding:16px; text-align:center;">Aucune fiche sauvegardée. Remplissez une fiche et cliquez sur « Sauvegarder en base ».</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    savedFiches.forEach(f => {
+      const row = document.createElement("div");
+      row.className = "doc-row";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(f.theme)}</strong>
+          <div class="muted">${escapeHtml(f.date || "")} · Sauvegardée le ${escapeHtml(f.savedAt)}</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft" data-act="load">Ouvrir</button>
+          <button class="btn btn-danger-soft" data-act="del">Supprimer</button>
+        </div>
+      `;
+      row.querySelector('[data-act="load"]').onclick = () => {
+        document.getElementById("f-date").value = f.date || "";
+        document.getElementById("f-theme").value = f.theme || "";
+        document.getElementById("f-obj").value = f.obj || "";
+        document.getElementById("f-mat").value = f.mat || "";
+        document.getElementById("f-deroule").value = f.deroule || "";
+        document.getElementById("f-secu").value = f.secu || "";
+        switchSubView("sub-fiche");
+        showToast("Fiche chargée dans l'éditeur");
+      };
+      row.querySelector('[data-act="del"]').onclick = async () => {
+        await dbDelete("fiches", f.id);
+        await refreshAllFromDB();
+        showToast("Fiche supprimée");
+      };
+      list.appendChild(row);
+    });
+  }
+
+  // Import Documents
+  const dropZone = document.getElementById("drop-zone");
+  const fileInput = document.getElementById("file-import-input");
+
+  dropZone.addEventListener("click", () => fileInput.click());
+  dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
+  dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+  dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropZone.classList.remove("dragover");
+    handleImportedFiles(e.dataTransfer.files);
+  });
+  fileInput.addEventListener("change", (e) => handleImportedFiles(e.target.files));
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleImportedFiles(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    const category = document.getElementById("doc-category").value;
+    for (const file of fileList) {
+      const dataUrl = await readFileAsDataURL(file);
+      await dbAdd("documents", {
+        name: file.name,
+        type: file.type || "application/octet-stream",
+        size: file.size,
+        category,
+        importedAt: new Date().toLocaleDateString("fr-FR"),
+        dataUrl
+      });
+    }
+    fileInput.value = "";
+    await refreshAllFromDB();
+    showToast(`${fileList.length} document(s) importé(s) hors-ligne !`);
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + " o";
+    if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " Ko";
+    return (bytes / 1048576).toFixed(1) + " Mo";
+  }
+
+  function renderImportedDocs() {
+    const list = document.getElementById("imported-docs-list");
+    if (importedDocs.length === 0) {
+      list.innerHTML = `<div class="muted" style="padding:16px; text-align:center;">Aucun document importé pour l'instant.</div>`;
+      return;
+    }
+    list.innerHTML = "";
+    importedDocs.forEach(doc => {
+      const row = document.createElement("div");
+      row.className = "doc-row";
+      row.innerHTML = `
+        <div>
+          <span class="badge badge-blue" style="margin-bottom:4px;">${escapeHtml(doc.category)}</span>
+          <div><strong>${escapeHtml(doc.name)}</strong></div>
+          <div class="muted">${formatBytes(doc.size)} · Importé le ${escapeHtml(doc.importedAt)}</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft" data-act="view">Aperçu</button>
+          <a class="btn btn-soft" href="${doc.dataUrl}" download="${escapeHtml(doc.name)}" style="text-decoration:none;">Télécharger</a>
+          <button class="btn btn-danger-soft" data-act="del">×</button>
+        </div>
+      `;
+      row.querySelector('[data-act="view"]').onclick = () => openDocPreview(doc);
+      row.querySelector('[data-act="del"]').onclick = async () => {
+        await dbDelete("documents", doc.id);
+        await refreshAllFromDB();
+        showToast("Document supprimé");
+      };
+      list.appendChild(row);
+    });
+  }
+
+  function openDocPreview(doc) {
+    const modal = document.getElementById("preview-modal");
+    const body = document.getElementById("preview-body");
+    document.getElementById("preview-title").textContent = doc.name;
+
+    if (doc.type.startsWith("image/")) {
+      body.innerHTML = `<img src="${doc.dataUrl}" alt="${escapeHtml(doc.name)}" style="max-width:100%; border-radius:10px;">`;
+    } else if (doc.type === "application/pdf") {
+      body.innerHTML = `<iframe src="${doc.dataUrl}" style="width:100%; height:65vh; border:none; border-radius:10px;"></iframe>`;
+    } else if (doc.type.startsWith("text/") || doc.name.endsWith(".csv") || doc.name.endsWith(".txt")) {
+      const base64 = doc.dataUrl.split(",")[1] || "";
+      const text = decodeURIComponent(escape(atob(base64)));
+      body.innerHTML = `<pre style="white-space:pre-wrap; font-size:0.85rem; background:var(--bg); padding:12px; border-radius:10px;">${escapeHtml(text)}</pre>`;
+    } else {
+      body.innerHTML = `<div class="muted" style="padding:20px; text-align:center;">Aperçu direct non supporté pour ce format. Utilisez le bouton « Télécharger ».</div>`;
+    }
+    modal.classList.add("open");
+  }
+
+  document.getElementById("btn-preview-close").addEventListener("click", () => {
+    document.getElementById("preview-modal").classList.remove("open");
+  });
+
+  // Full Backup Export / Import (JSON)
+  document.getElementById("btn-backup-export").addEventListener("click", async () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      sessionsDone,
+      observations: records,
+      fiches: savedFiches,
+      documents: importedDocs
+    };
+    const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `sauvegarde-eps-cm2-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Sauvegarde complète exportée !");
+  });
+
+  document.getElementById("btn-backup-import").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const data = JSON.parse(reader.result);
+        if (Array.isArray(data.observations)) {
+          await dbClear("observations");
+          for (const o of [...data.observations].reverse()) {
+            const copy = { ...o }; delete copy.id;
+            await dbAdd("observations", copy);
+          }
+        }
+        if (Array.isArray(data.fiches)) {
+          await dbClear("fiches");
+          for (const f of [...data.fiches].reverse()) {
+            const copy = { ...f }; delete copy.id;
+            await dbAdd("fiches", copy);
+          }
+        }
+        if (Array.isArray(data.documents)) {
+          await dbClear("documents");
+          for (const d of [...data.documents].reverse()) {
+            const copy = { ...d }; delete copy.id;
+            await dbAdd("documents", copy);
+          }
+        }
+        if (typeof data.sessionsDone === "number") {
+          sessionsDone = data.sessionsDone;
+          localStorage.setItem(SESSIONS_KEY, String(sessionsDone));
+        }
+        await refreshAllFromDB();
+        showToast("Base restaurée avec succès !");
+      } catch (err) {
+        showToast("Fichier de sauvegarde invalide");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  // Sub-navigation inside Docs & Base
+  function switchSubView(subId) {
+    document.querySelectorAll(".sub-pill").forEach(b => b.classList.toggle("active", b.dataset.sub === subId));
+    document.querySelectorAll(".sub-view").forEach(v => v.classList.toggle("active", v.id === subId));
+  }
+  document.querySelectorAll(".sub-pill").forEach(btn => {
+    btn.addEventListener("click", () => switchSubView(btn.dataset.sub));
+  });
+
+  // Main Tabs
+  function switchTab(tabId) {
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  document.querySelectorAll("[data-tab]").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  async function refreshAllFromDB() {
+    records = await dbGetAll("observations");
+    savedFiches = await dbGetAll("fiches");
+    importedDocs = await dbGetAll("documents");
+    renderRecords();
+    renderSavedFiches();
+    renderImportedDocs();
+    updateKPIs();
+  }
+
+  // Migrate legacy localStorage records once if IndexedDB is empty
+  async function init() {
+    renderActivityGrid();
+    renderActivityMeta();
+    renderStep();
+    resetStepTimer();
+    renderFiches();
+
+    await openDB();
+    const existing = await dbGetAll("observations");
+    if (existing.length === 0) {
+      try {
+        const legacy = JSON.parse(localStorage.getItem("eps_cm2_senegal_records_v2") || localStorage.getItem("eps_cm2_senegal_records_v1") || "[]");
+        if (Array.isArray(legacy) && legacy.length > 0) {
+          for (const item of [...legacy].reverse()) {
+            const copy = { ...item }; delete copy.id;
+            await dbAdd("observations", copy);
+          }
+        }
+      } catch (e) {}
+    }
+    await refreshAllFromDB();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
